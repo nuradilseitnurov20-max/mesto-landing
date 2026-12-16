@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 const env = Object.fromEntries(readFileSync('C:/Users/Aiadil/mesto/.env.local', 'utf8').split(/\r?\n/).filter(l => /^[A-Z0-9_]+=/.test(l)).map(l => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).trim()]));
 const out = process.argv[2];
 const RID = 'f4ce18ea-55a2-4d10-9bba-e9c5f9a17e63';
-const B = 'https://mesto-eta.vercel.app';
+const B = 'https://mesto-service.kz';
 
 // имена гостей этого ресторана (только чтение)
 const res = await fetch(`${env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/reservations?select=guest_name&restaurant_id=eq.${RID}`, { headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: 'Bearer ' + env.SUPABASE_SERVICE_ROLE_KEY } });
