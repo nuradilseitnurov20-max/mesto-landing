@@ -9,7 +9,7 @@ const b = await chromium.launch();
 for (const [w, h] of [[1440, 900], [360, 780]]) {
   const p = await b.newPage({ viewport: { width: w, height: h } });
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-  let frameReq = 0; p.on('request', (r) => r.url().includes('mesto-eta.vercel.app') && frameReq++);
+  let frameReq = 0; p.on('request', (r) => r.url().includes('mesto-service.kz') && frameReq++);
   await p.goto(url, { waitUntil: 'networkidle' });
   ok(frameReq === 0, `${w}: демо не грузится до клика`);
   await p.locator('#demo').scrollIntoViewIfNeeded();
